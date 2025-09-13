@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda de Contactos PWA</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#6366f1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Agenda de Contactos</h1>
+        <button id="addBtn" class="btn-add">Añadir</button>
+      </header>
+
+      <section class="search-section">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar"
+          class="search-input"
+        />
+      </section>
+
+      <section class="contacts-section">
+        <div class="contacts-table-container">
+          <table id="contactsTable" class="contacts-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="contactsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <p>No hay contactos registrados</p>
+        </div>
+      </section>
+
+      <div id="contactModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modalTitle">Añadir Contacto</h2>
+            <button id="closeModal" class="btn-close">×</button>
+          </div>
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <label for="name">Nombre:</label>
+              <input type="text" id="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Teléfono:</label>
+              <input type="tel" id="phone" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo:</label>
+              <input type="email" id="email" required />
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" id="cancelBtn" class="btn btn-secondary">
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <span id="submitBtnText">Guardar</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="deleteModal" class="modal">
+      <div class="modal-content">
+        <h3>Confirmar eliminación</h3>
+        <p>¿Estás seguro de que quieres eliminar este contacto?</p>
+        <div class="modal-actions">
+          <button id="cancelDelete" class="btn btn-secondary">Cancelar</button>
+          <button id="confirmDelete" class="btn btn-danger">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js"
+      integrity="sha512-LuXLH9xON6/aAGYxi4Z1Dx8588Z80gY3iMmGtUlYmblUc1ulC/cGHuANXIvm8fnIWp5ShUk2MRBIWylGguXF9g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="index.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then((registration) => {
+              console.log("SW registered: ", registration);
+            })
+            .catch((registrationError) => {
+              console.log("SW registration failed: ", registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
